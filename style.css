@@ -1,0 +1,345 @@
+/* Основні космічні кольори */
+:root {
+    --space-dark: #0A1931;
+    --galaxy-blue: #1A3459;
+    --star-yellow: #FFC947;
+    --nebula-purple: #933E9A;
+    --white-light: #F0F0F0;
+}
+
+/* Скидання та загальні стилі */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--space-dark);
+    color: var(--white-light);
+    line-height: 1.6;
+    /* Додаємо легкий ефект фонових зірок */
+    background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                      radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 30px);
+    background-size: 550px 550px, 350px 350px;
+    background-position: 0 0, 40px 60px;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--star-yellow);
+    text-shadow: 0 0 10px rgba(255, 201, 71, 0.4);
+}
+
+/* --- Шапка та Навігація --- */
+.main-header {
+    background-color: rgba(10, 25, 49, 0.95);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--nebula-purple);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--white-light);
+    text-shadow: 0 0 8px var(--star-yellow);
+}
+
+.logo-img {
+    height: 40px;
+    width: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--star-yellow);
+    box-shadow: 0 0 10px rgba(255, 201, 71, 0.6);
+}
+
+nav a {
+    color: var(--white-light);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    color: var(--space-dark);
+    background-color: var(--star-yellow);
+    border-color: var(--star-yellow);
+    box-shadow: 0 0 15px var(--star-yellow);
+}
+
+/* --- 1. Секція Атмосфера (3D-Модель/Інтер'єр) --- */
+.hero-section {
+    padding: 80px 5%;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    min-height: 80vh;
+    background: linear-gradient(180deg, var(--space-dark) 0%, var(--galaxy-blue) 100%);
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 50%;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    text-align: left;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    color: var(--white-light);
+}
+
+.model-view {
+    flex: 1;
+    max-width: 50%;
+    /* Встановлення максимальної ширини для контролю розміру */
+    max-height: 500px; 
+    border: 5px solid var(--nebula-purple);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(147, 62, 154, 0.8);
+    /* Ефект підняття при наведенні */
+    transition: transform 0.5s ease;
+}
+
+.model-view:hover {
+    transform: scale(1.02);
+}
+
+.model-view img {
+    width: 100%;
+    /* object-fit: cover гарантує, що зображення заповнить контейнер, не спотворюючи пропорції */
+    object-fit: cover; 
+    height: 100%;
+    display: block;
+}
+
+
+/* --- 2. Секція МЕНЮ --- */
+.menu-section {
+    padding: 80px 5%;
+    background-color: var(--galaxy-blue);
+}
+
+.menu-section h2 {
+    font-size: 3.5em;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.menu-card {
+    background-color: #24436E; 
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+}
+
+.half-width {
+    flex: 1 1 calc(50% - 30px); 
+    min-width: 350px;
+}
+
+.full-width {
+    flex: 1 1 100%; 
+}
+
+.menu-card h3 {
+    font-size: 2em;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--star-yellow);
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-list-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.menu-card ul {
+    list-style: none;
+    padding: 0;
+    flex: 1 1 45%; 
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.menu-item span:first-child {
+    font-weight: 700;
+    color: var(--white-light);
+}
+
+.menu-item span:last-child {
+    color: var(--star-yellow);
+    font-weight: 700;
+}
+
+small {
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 5px;
+}
+
+.category-separator {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--nebula-purple) !important;
+}
+
+/* СТИЛІ ФОНОВИХ ЗОБРАЖЕНЬ МЕНЮ */
+.menu-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Object-fit та opacity для гарного фону: */
+    object-fit: cover; 
+    opacity: 0.1; /* Знижуємо прозорість ще більше, щоб не відволікати від тексту */
+    filter: brightness(0.7) blur(1px); /* Робимо темнішим та трохи розмиваємо */
+    border-radius: 15px;
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.menu-card:hover .menu-bg-img {
+    opacity: 0.15; /* Трохи підсвічуємо фон при наведенні */
+}
+
+/* --- Футер --- */
+.main-footer {
+    background-color: var(--space-dark);
+    color: var(--white-light);
+    text-align: center;
+    padding: 40px 5%;
+    border-top: 3px solid var(--star-yellow);
+}
+
+.main-footer h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.contact-info {
+    font-size: 1.1em;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* --- АДАПТИВНІСТЬ (Мобільні пристрої) --- */
+@media (max-width: 992px) {
+    
+    .logo {
+        font-size: 1.8em;
+    }
+
+    .logo-img {
+        height: 35px;
+        width: 35px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    .hero-content, .model-view {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+        text-align: center;
+    }
+    
+    .main-header {
+        flex-direction: column;
+    }
+
+    .main-header nav {
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav a {
+        margin: 5px;
+        font-size: 0.9em;
+        padding: 6px 10px;
+    }
+
+    .menu-container {
+        gap: 20px;
+    }
+
+    .half-width {
+        flex: 1 1 100%; 
+        min-width: auto;
+    }
+    
+    .menu-list-wrapper {
+        flex-direction: column;
+        gap: 0;
+    }
+}
